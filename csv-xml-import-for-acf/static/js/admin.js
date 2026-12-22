@@ -88,7 +88,7 @@
 		$parent.find('tbody:first').children('.row:last').remove();
 	});
 
-	let pmai_get_acf_group = function(ths){
+	let pmai_get_acf_group = function(ths, done){
 
 		let request = {
 			action:'get_acf',		
@@ -122,11 +122,13 @@
 						selected.removeClass('selected');
 					}
 				} );
+				if (done) done();
 			},
 			error: function(jqXHR, textStatus){
 				$('.pmai_acf_group').removeAttr('disabled');
 				$ths.find('.pmai_preloader').remove();
 				alert('Something went wrong. ' + textStatus );
+				if (done) done();
 			},
 			dataType: "json"
 		});
@@ -134,9 +136,11 @@
 
 	let pmai_reset_acf_groups = function(){
 		$('.pmai_options').find('.acf_signle_group').remove();
-		$('.pmai_options:visible').find('.pmai_acf_group:checked').each(function(){
-			pmai_get_acf_group($(this));
-		});
+		let queue = $('.pmai_options:visible').find('.pmai_acf_group:checked').toArray();
+		let next = function(){
+			if (queue.length) pmai_get_acf_group($(queue.shift()), next);
+		};
+		next();
 	}
 
 	pmai_reset_acf_groups();

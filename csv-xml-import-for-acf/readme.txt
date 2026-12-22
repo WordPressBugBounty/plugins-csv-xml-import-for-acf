@@ -1,8 +1,8 @@
 === WP All Import – Import Add-On for ACF ===
 Contributors: soflyy, wpallimport
 Requires at least: 5.0
-Tested up to: 7.1
-Stable tag: 1.0.9
+Tested up to: 7.2
+Stable tag: 1.0.10
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -102,6 +102,13 @@ To import Advanced Custom Fields (ACF), you must have the ACF Import Add-On acti
 1. The ACF add-on.
 
 == Changelog ==
+
+= 1.0.10 =
+* bug fix: the site no longer crashes when another active plugin needs a newer Composer runtime than the one this add-on bundled
+* bug fix: group sub field values are kept when an import updates only some ACF fields
+* bug fix: field groups load in the same order every time a saved import is opened
+* bug fix: a field group with an empty slug can be selected and imports its values
+* bug fix: no deprecation notices on PHP 8.4 and 8.5
 
 = 1.0.9 =
 * improvement: an import with ACF field groups selected reopens with the add-on section expanded

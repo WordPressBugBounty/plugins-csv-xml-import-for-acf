@@ -7,14 +7,14 @@ namespace Composer\Autoload;
 class ComposerStaticInit7b201fc9b3018e32bcb49778920a5860
 {
     public static $prefixLengthsPsr4 = array (
-        'p' => 
+        'p' =>
         array (
             'pmai_acf_add_on\\' => 16,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'pmai_acf_add_on\\' => 
+        'pmai_acf_add_on\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
@@ -22,6 +22,32 @@ class ComposerStaticInit7b201fc9b3018e32bcb49778920a5860
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'pmai_acf_add_on\\ACFService' => __DIR__ . '/../..' . '/src/ACFService.php',
+        'pmai_acf_add_on\\fields\\Field' => __DIR__ . '/../..' . '/src/fields/Field.php',
+        'pmai_acf_add_on\\fields\\FieldFactory' => __DIR__ . '/../..' . '/src/fields/FieldFactory.php',
+        'pmai_acf_add_on\\fields\\FieldInterface' => __DIR__ . '/../..' . '/src/fields/FieldInterface.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldColorPicker' => __DIR__ . '/../..' . '/src/fields/acf/FieldColorPicker.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldCountry' => __DIR__ . '/../..' . '/src/fields/acf/FieldCountry.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldDatePicker' => __DIR__ . '/../..' . '/src/fields/acf/FieldDatePicker.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldDateTimePicker' => __DIR__ . '/../..' . '/src/fields/acf/FieldDateTimePicker.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldEmail' => __DIR__ . '/../..' . '/src/fields/acf/FieldEmail.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldEmpty' => __DIR__ . '/../..' . '/src/fields/acf/FieldEmpty.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldNotSupported' => __DIR__ . '/../..' . '/src/fields/acf/FieldNotSupported.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldNumber' => __DIR__ . '/../..' . '/src/fields/acf/FieldNumber.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldPassword' => __DIR__ . '/../..' . '/src/fields/acf/FieldPassword.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldText' => __DIR__ . '/../..' . '/src/fields/acf/FieldText.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldTextarea' => __DIR__ . '/../..' . '/src/fields/acf/FieldTextarea.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldTimePicker' => __DIR__ . '/../..' . '/src/fields/acf/FieldTimePicker.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldUrl' => __DIR__ . '/../..' . '/src/fields/acf/FieldUrl.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldWpWysiwyg' => __DIR__ . '/../..' . '/src/fields/acf/FieldWpWysiwyg.php',
+        'pmai_acf_add_on\\fields\\acf\\FieldWysiwyg' => __DIR__ . '/../..' . '/src/fields/acf/FieldWysiwyg.php',
+        'pmai_acf_add_on\\groups\\Group' => __DIR__ . '/../..' . '/src/groups/Group.php',
+        'pmai_acf_add_on\\groups\\GroupFactory' => __DIR__ . '/../..' . '/src/groups/GroupFactory.php',
+        'pmai_acf_add_on\\groups\\GroupInterface' => __DIR__ . '/../..' . '/src/groups/GroupInterface.php',
+        'pmai_acf_add_on\\groups\\GroupV4' => __DIR__ . '/../..' . '/src/groups/GroupV4.php',
+        'pmai_acf_add_on\\groups\\GroupV4Local' => __DIR__ . '/../..' . '/src/groups/GroupV4Local.php',
+        'pmai_acf_add_on\\groups\\GroupV5' => __DIR__ . '/../..' . '/src/groups/GroupV5.php',
+        'pmai_acf_add_on\\groups\\GroupV5Local' => __DIR__ . '/../..' . '/src/groups/GroupV5Local.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

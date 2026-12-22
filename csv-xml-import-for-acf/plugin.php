@@ -3,7 +3,7 @@
 Plugin Name: WP All Import - ACF Add-On Free
 Plugin URI: http://www.wpallimport.com/
 Description: Import to Advanced Custom Fields. Requires WP All Import & Advanced Custom Fields.
-Version: 1.0.9
+Version: 1.0.10
 Author: Soflyy
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +37,7 @@ else {
 	 */
 	define( 'PMAI_PREFIX', 'pmai_' );
 
-	define( 'PMAI_VERSION', '1.0.9' );
+	define( 'PMAI_VERSION', '1.0.10' );
 
 
 	define( 'PMAI_EDITION', 'free' );
@@ -436,8 +436,22 @@ else {
 		public function activation() {
 			// Uncaught exception doesn't prevent plugin from being activated, therefore replace it with fatal error so it does.
 			set_exception_handler( function ( $e ) {
-				trigger_error( esc_html( $e->getMessage() ), E_USER_ERROR );
+				throw $e;
 			} );
+		}
+
+		private static function add_group_sub_fields( $prefix, $sub_fields ) {
+			foreach ( $sub_fields as $sub_field ) {
+				if ( empty( $sub_field['name'] ) ) {
+					continue;
+				}
+				$meta_key                = $prefix . '_' . $sub_field['name'];
+				self::$all_acf_fields[] = $meta_key;
+				self::$all_acf_fields[] = '_' . $meta_key;
+				if ( $sub_field['type'] === 'group' && ! empty( $sub_field['sub_fields'] ) ) {
+					self::add_group_sub_fields( $meta_key, $sub_field['sub_fields'] );
+				}
+			}
 		}
 
 		/**
@@ -457,6 +471,9 @@ else {
 									if ( ! empty( $field['name'] ) ) {
 										self::$all_acf_fields[] = $field['name'];
 										self::$all_acf_fields[] = '_' . $field['name'];
+										if ( $field['type'] === 'group' && ! empty( $field['sub_fields'] ) ) {
+											self::add_group_sub_fields( $field['name'], $field['sub_fields'] );
+										}
 									}
 								}
 							}

@@ -50,14 +50,10 @@ if ( function_exists( 'wp_all_import_has_mapped_value' ) && ! empty( $groups ) &
 										$id = $group['ID'];
 										$name = '';
 
-										if ( isset( $group['slug'] ) ) {
-											if ( ! empty( $group['slug'] ) ) {
-												$name = $group['slug'];
-											}
-										} elseif ( isset( $group['key'] ) ) {
-											if ( ! empty( $group['key'] ) ) {
-												$name = $group['key'];
-											}
+										if ( ! empty( $group['slug'] ) ) {
+											$name = $group['slug'];
+										} elseif ( ! empty( $group['key'] ) ) {
+											$name = $group['key'];
 										} else {
 											$name = $group['ID'];
 										}
